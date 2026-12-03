@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Çekmeköy Anadolu Lisesi</title>
-<meta name="description" content="Çekmeköy Anadolu Lisesi resmi tanıtım sayfası – haberler, duyurular, okul bilgileri ve iletişim.">
+<meta name="description" content="Çekmeköy Anadolu Lisesi öğrenci tanıtım projesi – haberler, duyurular, okul bilgileri ve iletişim.">
 <style>
   :root{
     --navy:#0f2a4a; --navy-2:#173c66; --red:#c8102e; --gold:#e8b23a;
@@ -83,6 +83,16 @@
   .empty{color:var(--muted);font-size:.92rem;padding:14px;background:var(--bg);border-radius:10px;text-align:center}
   h3.box-title{color:var(--navy);font-size:1.1rem;margin-bottom:6px}
 
+  .nlinks{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+  .nlinks a{font-size:.83rem;font-weight:600;color:var(--red);text-decoration:none}
+  .nlinks a:hover{text-decoration:underline}
+  .agenda{counter-reset:g;list-style:none;columns:2;column-gap:28px}
+  .agenda li{counter-increment:g;break-inside:avoid;padding:6px 0 6px 34px;position:relative;font-size:.93rem}
+  .agenda li::before{content:counter(g);position:absolute;left:0;top:6px;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:.75rem;font-weight:700;display:grid;place-items:center}
+  .meta-row{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0 18px}
+  .meta-row span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:.88rem;font-weight:600;color:var(--navy)}
+  .past{display:inline-block;font-size:.72rem;font-weight:700;background:#eef1f6;color:var(--muted);padding:2px 8px;border-radius:6px;margin-left:6px;vertical-align:middle}
+  @media (max-width:900px){.agenda{columns:1}}
   /* Hakkında */
   .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
   .info-list{list-style:none}
@@ -113,8 +123,10 @@
   .c-row .i{font-size:1.4rem}
   .c-row b{display:block;color:var(--navy)}
   .c-row a{color:var(--red);font-weight:600;text-decoration:none}
-  .map{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:340px;background:#e9eef5}
-  .map iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+  .map{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:340px;background:#e9eef5}
+  .map .mapfb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);font-weight:600}
+  .map .mapfb a{color:var(--red)}
+  .map iframe{position:relative;width:100%;height:100%;min-height:340px;border:0;display:block}
 
   /* Footer */
   footer{background:var(--navy);color:#bccbe0;padding:50px 0 24px}
@@ -162,6 +174,7 @@
         <li><a href="#anasayfa">Anasayfa</a></li>
         <li><a href="#haberler">Haberler</a></li>
         <li><a href="#hakkinda">Okulumuz</a></li>
+        <li><a href="#ders-programi">Ders Programı</a></li>
         <li><a href="#imkanlar">İmkânlar</a></li>
         <li><a href="#baglantilar">Bağlantılar</a></li>
         <li><a href="#iletisim">İletişim</a></li>
@@ -195,6 +208,17 @@
   </div>
 </div>
 
+
+<section id="ders-programi" style="padding:50px 0 0">
+  <div class="wrap">
+    <div class="links-grid">
+      <a class="link-card" href="https://cekmekoyanadolulisesi.meb.k12.tr/meb_iys_dosyalar/34/38/777264/dosyalar/2026_11/6b0b02a22f1c4952236429_30_KASIM_2026_SINIF_DERS_PROGRAMLARI.pdf" target="_blank" rel="noopener"><div class="i">🗓️</div><div><b>Güncel Sınıf Ders Programları</b><small>30 Kasım 2026'dan itibaren geçerli · PDF</small></div></a>
+      <a class="link-card" href="https://cekmekoyanadolulisesi.meb.k12.tr/meb_iys_dosyalar/34/38/777264/dosyalar/2026_10/6adc9dbbaea84565186136_1ORTAK_SINAV_TAR%C4%B0HLER%C4%B0.pdf" target="_blank" rel="noopener"><div class="i">📝</div><div><b>1. Dönem 1. Ortak Yazılı Sınav Tarihleri</b><small>2026-2027 · PDF</small></div></a>
+      <a class="link-card" href="https://cekmekoyanadolulisesi.meb.k12.tr/meb_iys_dosyalar/34/38/777264/dosyalar/2026_11/6afde32f5387b003683749_%C3%87AL_1D%C3%96NEM_1_YAZILI_MAZERET_SINAV_TAKV%C4%B0M%C4%B0.pdf" target="_blank" rel="noopener"><div class="i">⏰</div><div><b>1. Dönem 1. Yazılı Mazeret Sınav Takvimi</b><small>2026-2027 · PDF</small></div></a>
+    </div>
+  </div>
+</section>
+
 <!-- HABERLER & DUYURULAR -->
 <section id="haberler">
   <div class="wrap">
@@ -207,52 +231,86 @@
           <button data-f="duyuru">Duyurular</button>
         </div>
         <div id="newsList">
-          <a class="news-item" data-t="haber" href="https://cekmekoyanadolulisesi.meb.k12.tr/" target="_blank" rel="noopener">
+          <div class="news-item" data-t="haber">
             <div class="date"><b>28</b><small>Kas 2026</small></div>
-            <div><span class="tag">Haber</span><h3>30 Kasım 2026 Tarihinden İtibaren Geçerli Sınıf Ders Programları</h3><p>Güncel sınıf ders programları yayımlandı.</p></div>
-          </a>
-          <a class="news-item" data-t="haber" href="https://cekmekoyanadolulisesi.meb.k12.tr/" target="_blank" rel="noopener">
+            <div><span class="tag">Haber</span><h3>30 Kasım 2026 Tarihinden İtibaren Geçerli Sınıf Ders Programları</h3><p>30 Kasım 2026 itibarıyla geçerli sınıf ders programları yayımlandı.</p>
+              <div class="nlinks"><a href="https://cekmekoyanadolulisesi.meb.k12.tr/meb_iys_dosyalar/34/38/777264/dosyalar/2026_11/6b0b02a22f1c4952236429_30_KASIM_2026_SINIF_DERS_PROGRAMLARI.pdf" target="_blank" rel="noopener">📄 Ders programını aç (PDF)</a><a href="https://cekmekoyanadolulisesi.meb.k12.tr/icerikler/30-kasim-2026-tarihinden-itibaren-ge%C3%A7erli-sinif-ders-programlari_17894476.html" target="_blank" rel="noopener">Resmi sitede gör ↗</a></div></div>
+          </div>
+          <div class="news-item" data-t="haber">
             <div class="date"><b>18</b><small>Kas 2026</small></div>
-            <div><span class="tag">Haber</span><h3>2026-2027 Eğitim-Öğretim Yılı 1. Dönem 1. Yazılı Mazeret Sınav Takvimi</h3><p>Mazeret sınavlarının takvimi açıklandı.</p></div>
-          </a>
-          <a class="news-item" data-t="haber" href="https://cekmekoyanadolulisesi.meb.k12.tr/" target="_blank" rel="noopener">
+            <div><span class="tag">Haber</span><h3>2026-2027 Eğitim-Öğretim Yılı 1. Dönem 1. Yazılı Mazeret Sınav Takvimi</h3><p>1. dönem 1. yazılı mazeret sınavlarının takvimi açıklandı.</p>
+              <div class="nlinks"><a href="https://cekmekoyanadolulisesi.meb.k12.tr/meb_iys_dosyalar/34/38/777264/dosyalar/2026_11/6afde32f5387b003683749_%C3%87AL_1D%C3%96NEM_1_YAZILI_MAZERET_SINAV_TAKV%C4%B0M%C4%B0.pdf" target="_blank" rel="noopener">📄 Sınav takvimini aç (PDF)</a><a href="https://cekmekoyanadolulisesi.meb.k12.tr/icerikler/2026-2027-e%C4%9Fitim-%C3%B6%C4%9Fretim-yili-1-d%C3%B6nem-1-yazili-mazeret-sinav-takvimi_17869820.html" target="_blank" rel="noopener">Resmi sitede gör ↗</a></div></div>
+          </div>
+          <div class="news-item" data-t="haber">
             <div class="date"><b>24</b><small>Eki 2026</small></div>
-            <div><span class="tag">Haber</span><h3>2026-2027 Eğitim-Öğretim Yılı 1. Dönem 1. Ortak Yazılı Sınav Tarihleri</h3><p>Ortak yazılı sınav tarihleri belirlendi.</p></div>
-          </a>
-          <a class="news-item" data-t="duyuru" href="https://cekmekoyanadolulisesi.meb.k12.tr/" target="_blank" rel="noopener">
+            <div><span class="tag">Haber</span><h3>2026-2027 Eğitim-Öğretim Yılı 1. Dönem 1. Ortak Yazılı Sınav Tarihleri</h3><p>1. dönem 1. ortak yazılı sınav tarihleri belirlendi.</p>
+              <div class="nlinks"><a href="https://cekmekoyanadolulisesi.meb.k12.tr/meb_iys_dosyalar/34/38/777264/dosyalar/2026_10/6adc9dbbaea84565186136_1ORTAK_SINAV_TAR%C4%B0HLER%C4%B0.pdf" target="_blank" rel="noopener">📄 Sınav tarihlerini aç (PDF)</a><a href="https://cekmekoyanadolulisesi.meb.k12.tr/icerikler/2026-2027-e%C4%9Fitim-%C3%B6%C4%9Fretim-yili-1d%C3%B6nem-1ortak-yazili-sinav-tarihleri_17788277.html" target="_blank" rel="noopener">Resmi sitede gör ↗</a></div></div>
+          </div>
+          <div class="news-item" data-t="duyuru">
             <div class="date"><b>21</b><small>Eki 2026</small></div>
-            <div><span class="tag duyuru">Duyuru</span><h3>2026-2027 Eğitim-Öğretim Yılı Okul Aile Birliği Olağan Genel Kurul Toplantısı</h3><p>Tüm velilerimiz davetlidir.</p></div>
-          </a>
-          <a class="news-item" data-t="haber" href="https://cekmekoyanadolulisesi.meb.k12.tr/" target="_blank" rel="noopener">
+            <div><span class="tag duyuru">Duyuru</span><h3>2026-2027 Eğitim-Öğretim Yılı Okul Aile Birliği Olağan Genel Kurul Toplantısı</h3><p>23 Ekim 2026 Cuma 16:10 · Okul konferans salonu (yedek tarih: 30 Ekim 2026, aynı saat).</p>
+              <div class="nlinks"><a href="#oab">📄 Gündemi gör</a><a href="https://cekmekoyanadolulisesi.meb.k12.tr/icerikler/2026-2027-e%C4%9Fitim-%C3%B6%C4%9Fretim-yili-okul-aile-birli%C4%9Fi-ola%C4%9Fan-genel-kurul-toplantisi_17778838.html" target="_blank" rel="noopener">Resmi sitede gör ↗</a></div></div>
+          </div>
+          <div class="news-item" data-t="haber">
             <div class="date"><b>17</b><small>Eki 2026</small></div>
-            <div><span class="tag">Haber</span><h3>19 Ekim 2026 Tarihi İtibariyle Geçerli Sınıf Ders Programları</h3><p>Güncellenen sınıf ders programları.</p></div>
-          </a>
-          <a class="news-item" data-t="haber" href="https://cekmekoyanadolulisesi.meb.k12.tr/" target="_blank" rel="noopener">
+            <div><span class="tag">Haber</span><h3>19 Ekim 2026 Tarihi İtibariyle Geçerli Sınıf Ders Programları</h3><p>19 Ekim 2026 itibarıyla geçerli sınıf ders programları.</p>
+              <div class="nlinks"><a href="https://cekmekoyanadolulisesi.meb.k12.tr/meb_iys_dosyalar/34/38/777264/dosyalar/2026_10/6ad3a984b6485134864181_19_EK%C4%B0M_SINIF_DERS_PROGRAMI.pdf" target="_blank" rel="noopener">📄 Ders programını aç (PDF)</a><a href="https://cekmekoyanadolulisesi.meb.k12.tr/icerikler/19-ekim-2026-tarihi-itibariyle-ge%C3%A7erli-sinif-ders-programlari_17765725.html" target="_blank" rel="noopener">Resmi sitede gör ↗</a></div></div>
+          </div>
+          <div class="news-item" data-t="haber">
             <div class="date"><b>10</b><small>Eki 2026</small></div>
-            <div><span class="tag">Haber</span><h3>12 Ekim 2026 Tarihinden İtibaren Geçerli Sınıf Ders Programları</h3><p>Sınıf ders programları yayımlandı.</p></div>
-          </a>
+            <div><span class="tag">Haber</span><h3>12 Ekim 2026 Tarihinden İtibaren Geçerli Sınıf Ders Programları</h3><p>12 Ekim 2026 itibarıyla geçerli sınıf ders programları.</p>
+              <div class="nlinks"><a href="https://cekmekoyanadolulisesi.meb.k12.tr/meb_iys_dosyalar/34/38/777264/dosyalar/2026_10/6aca7987e2442356238320_12_EK%C4%B0M_SINIF_DERS_PROGRAMI.pdf" target="_blank" rel="noopener">📄 Ders programını aç (PDF)</a><a href="https://cekmekoyanadolulisesi.meb.k12.tr/icerikler/12-ekim-2026-tarihinden-itibaren-ge%C3%A7erli-sinif-ders-programlari_17742146.html" target="_blank" rel="noopener">Resmi sitede gör ↗</a></div></div>
+          </div>
         </div>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:24px">
         <div class="card">
           <h3 class="box-title">📌 Duyurular</h3>
-          <a class="news-item" href="https://cekmekoyanadolulisesi.meb.k12.tr/" target="_blank" rel="noopener">
+          <a class="news-item" href="#oab">
             <div class="date"><b>21</b><small>Eki 2026</small></div>
-            <div><h3>Okul Aile Birliği Olağan Genel Kurul Toplantısı</h3><p>2026-2027 Eğitim-Öğretim Yılı</p></div>
+            <div><h3>Okul Aile Birliği Olağan Genel Kurul Toplantısı</h3><p>2026-2027 Eğitim-Öğretim Yılı · Gündem için tıklayın</p></div>
           </a>
+          <p style="margin-top:10px;font-size:.85rem"><a href="https://cekmekoyanadolulisesi.meb.k12.tr/icerikler/icerikler/listele_4102123_Duyurular" target="_blank" rel="noopener" style="color:var(--red);font-weight:600;text-decoration:none">Tüm duyurular (resmi site) ↗</a> · <a href="https://cekmekoyanadolulisesi.meb.k12.tr/icerikler/icerikler/listele_4102122_Haberler" target="_blank" rel="noopener" style="color:var(--red);font-weight:600;text-decoration:none">Tüm haberler ↗</a></p>
         </div>
         <div class="card">
           <h3 class="box-title">🎉 Etkinlikler</h3>
-          <p class="empty">Henüz etkinlik kaydı bulunmamaktadır.</p>
+          <p class="empty">Etkinlik kaydı bulunmamaktadır.</p>
+          <p style="margin-top:10px;font-size:.85rem"><a href="https://cekmekoyanadolulisesi.meb.k12.tr/tema/etkinlik.php" target="_blank" rel="noopener" style="color:var(--red);font-weight:600;text-decoration:none">Etkinlikler sayfası (resmi site) ↗</a></p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+
+<section id="oab" class="alt" style="padding-top:50px;padding-bottom:50px">
+  <div class="wrap">
+    <div class="sec-head"><span>Duyuru · 21.10.2026</span><h2>Okul Aile Birliği Olağan Genel Kurul Toplantısı <span class="past">Tarihi geçti</span></h2></div>
+    <div class="card">
+      <div class="meta-row"><span>📅 23 Ekim 2026 Cuma</span><span>🕓 16:10</span><span>📍 Okul konferans salonu</span><span>↺ Yedek: 30 Ekim 2026 Cuma, aynı saat</span></div>
+      <p style="color:var(--muted);font-size:.9rem;margin-bottom:12px">Yeterli katılım sağlanamazsa toplantı yedek tarihte yapılır. Gündem:</p>
+      <ol class="agenda">
+        <li>Açılış, yoklama, katılım cetvelinin imzalatılması ve yeter sayının tespiti (Madde 10/a)</li>
+        <li>Saygı duruşu ve İstiklâl Marşı</li>
+        <li>Okul Müdürü Şeyda Delikanlı'nın konuşması</li>
+        <li>Okul Aile Birliği Başkanı Yeliz Bayındır'ın konuşması</li>
+        <li>Divan teşekkülü: veliler arasından açık oyla divan başkanı ve kâtip seçimi (Madde 10/c)</li>
+        <li>Yönetim Kurulu faaliyet raporunun görüşülmesi ve ibrası (Madde 11/c)</li>
+        <li>Denetleme Kurulu faaliyet raporunun okunması, görüşülmesi ve ibrası (Madde 11/c)</li>
+        <li>Veliler arasından 5 asil, 5 yedek üyeli yeni Yönetim Kurulu seçimi (Madde 11/a)</li>
+        <li>Yeni Denetleme Kurulu seçimi: Öğretmenler Kurulunca 2 asil, 2 yedek öğretmen; velilerden 1 asil, 1 yedek üye (Madde 11/b)</li>
+        <li>Tahmini bütçenin görüşülmesi ve onaylanması (Madde 11/d)</li>
+        <li>Okul ihtiyaçları için harcamalar konusunda Yönetim Kurulunun yetkilendirilmesi (Madde 11/e)</li>
+        <li>Dilek ve temenniler</li>
+        <li>Kapanış</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
 <!-- HAKKINDA -->
-<section id="hakkinda" class="alt">
+<section id="hakkinda">
   <div class="wrap">
     <div class="sec-head"><span>Okulumuz</span><h2>Okulumuz Hakkında</h2></div>
     <div class="about-grid">
@@ -279,11 +337,32 @@
         </ul>
       </div>
     </div>
+    <div class="about-grid" style="margin-top:24px">
+      <div class="card">
+        <h3 class="box-title">👤 Okul Yönetimi</h3>
+        <ul class="info-list">
+          <li><span>Okul Müdürü</span><b>Şeyda Delikanlı</b></li>
+          <li><span>Müdür Yardımcısı</span><b>1</b></li>
+          <li><span>Okul Aile Birliği Başkanı</span><b>Yeliz Bayındır</b></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 class="box-title">👩‍🏫 Kadromuz (Teşkilat Şeması · 13 kişi)</h3>
+        <ul class="info-list">
+          <li><span>Okul Müdürü / Müdür Yardımcısı</span><b>1 / 1</b></li>
+          <li><span>Türk Dili ve Edebiyatı · İngilizce</span><b>1 · 1</b></li>
+          <li><span>Matematik · Biyoloji · Kimya</span><b>1 · 1 · 1</b></li>
+          <li><span>Coğrafya · Din Kültürü ve Ahlâk Bilgisi</span><b>1 · 1</b></li>
+          <li><span>Müzik · Rehber Öğretmen · Öğretmen</span><b>2 · 1 · 1</b></li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Okulun resmi sitesinde vizyon, misyon, tarihçe, başarılar, ulaşım ve il/ilçe merkezine uzaklık bölümleri henüz doldurulmamıştır. Okul bu bilgileri yayımladığında buraya eklenecektir.</p>
   </div>
 </section>
 
 <!-- FİZİKİ İMKANLAR -->
-<section id="imkanlar">
+<section id="imkanlar" class="alt">
   <div class="wrap">
     <div class="sec-head"><span>Fiziki İmkânlar</span><h2>Okulumuzun Olanakları</h2></div>
     <div class="fac-grid">
@@ -331,7 +410,7 @@
     <div class="sec-head"><span>Bize Ulaşın</span><h2>İletişim</h2></div>
     <div class="contact-grid">
       <div class="card">
-        <div class="c-row"><span class="i">📍</span><div><b>Adres</b>Güngören Mah. Pelit Sk. No: 32/3<br>Çekmeköy / İstanbul<br><a href="https://www.google.com/maps/search/?api=1&query=G%C3%BCng%C3%B6ren+Mah.+Pelit+Sk.+No%3A32+%C3%87ekmek%C3%B6y+%C4%B0stanbul" target="_blank" rel="noopener">Haritada aç →</a></div></div>
+        <div class="c-row"><span class="i">📍</span><div><b>Adres</b>Güngören Mah. Pelit Sk. No: 32/3<br>Çekmeköy / İstanbul<br><a href="https://cekmekoyanadolulisesi.meb.k12.tr/tema/harita.php?R=1" target="_blank" rel="noopener">Resmi harita sayfası →</a> · <a href="https://www.google.com/maps/search/?api=1&query=G%C3%BCng%C3%B6ren+Mah.+Pelit+Sk.+No%3A32+%C3%87ekmek%C3%B6y+%C4%B0stanbul" target="_blank" rel="noopener">Google Haritalar →</a></div></div>
         <div class="c-row"><span class="i">📞</span><div><b>Telefon</b><a href="tel:02167711510">0216 771 15 10</a></div></div>
         <div class="c-row"><span class="i">✉️</span><div><b>E-posta</b><a href="https://cekmekoyanadolulisesi.meb.k12.tr/tema/eposta/eposta_gonder.php" target="_blank" rel="noopener">E-posta göndermek için tıklayın</a></div></div>
         <div class="c-row"><span class="i">🌐</span><div><b>Web</b><a href="https://cekmekoyanadolulisesi.meb.k12.tr" target="_blank" rel="noopener">cekmekoyanadolulisesi.meb.k12.tr</a></div></div>
@@ -339,6 +418,7 @@
         <div class="c-row"><span class="i">🚌</span><div><b>Okul Servisi</b>YILMAZ TUR</div></div>
       </div>
       <div class="map">
+        <div class="mapfb"><div>🗺️<br>Güngören Mah. Pelit Sk. No: 32/3 Çekmeköy<br><a href="https://www.google.com/maps/search/?api=1&query=G%C3%BCng%C3%B6ren+Mah.+Pelit+Sk.+No%3A32+%C3%87ekmek%C3%B6y+%C4%B0stanbul" target="_blank" rel="noopener">Google Haritalar'da aç →</a></div></div>
         <iframe title="Okul konumu" loading="lazy" src="https://maps.google.com/maps?q=G%C3%BCng%C3%B6ren+Mah.+Pelit+Sk.+%C3%87ekmek%C3%B6y+%C4%B0stanbul&z=16&output=embed"></iframe>
       </div>
     </div>
@@ -360,7 +440,9 @@
           <li><a href="#haberler">Haberler &amp; Duyurular</a></li>
           <li><a href="#hakkinda">Okulumuz Hakkında</a></li>
           <li><a href="#imkanlar">Fiziki İmkânlar</a></li>
+          <li><a href="#ders-programi">Ders Programı &amp; Sınavlar</a></li>
           <li><a href="#iletisim">İletişim</a></li>
+          <li><a href="https://cekmekoyanadolulisesi.meb.k12.tr/tema/siteharitasi.php" target="_blank" rel="noopener">Resmi Site Haritası ↗</a></li>
         </ul>
       </div>
       <div>
