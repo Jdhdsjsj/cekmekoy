@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Çekmeköy Anadolu Lisesi</title>
+<meta name="description" content="Çekmeköy Anadolu Lisesi resmi tanıtım sayfası – haberler, duyurular, okul bilgileri ve iletişim.">
+<style>
+  :root{
+    --navy:#0f2a4a; --navy-2:#173c66; --red:#c8102e; --gold:#e8b23a;
+    --bg:#f5f7fb; --card:#ffffff; --text:#1d2735; --muted:#5d6b7e; --line:#e3e8f0;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  .notice{background:var(--gold);color:var(--navy);font-size:.85rem;font-weight:600;text-align:center;padding:8px 16px}
+  .notice a{color:var(--navy);text-decoration:underline}
+  /* Üst bar */
+  .topbar{background:var(--navy);color:#cfd9e8;font-size:.85rem}
+  .topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:7px;padding-bottom:7px;flex-wrap:wrap}
+  .topbar a{text-decoration:none;color:#fff}
+
+  /* Header */
+  header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .emblem{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--red),#8f0b20);display:grid;place-items:center;color:#fff;font-weight:800;font-size:1rem;letter-spacing:.5px;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--gold)}
+  .brand small{display:block;color:var(--muted);font-size:.75rem;letter-spacing:.3px}
+  .brand strong{display:block;color:var(--navy);font-size:1.15rem;line-height:1.2}
+  nav ul{display:flex;gap:4px;list-style:none}
+  nav a{display:block;padding:9px 13px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.93rem;color:var(--navy)}
+  nav a:hover{background:var(--bg);color:var(--red)}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:1.2rem;cursor:pointer;color:var(--navy)}
+
+  /* Hero */
+  .hero{background:linear-gradient(120deg,var(--navy) 0%,var(--navy-2) 60%,#24558c 100%);color:#fff;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(232,178,58,.12)}
+  .hero .wrap{padding-top:70px;padding-bottom:80px;position:relative;z-index:1}
+  .badge{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;font-size:.8rem;padding:5px 12px;border-radius:999px;margin-bottom:18px}
+  .hero h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.15;margin-bottom:14px}
+  .hero p{max-width:640px;color:#d6e2f2;font-size:1.08rem}
+  .hero-actions{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;font-size:.95rem;transition:.2s}
+  .btn-primary{background:var(--red);color:#fff}
+  .btn-primary:hover{background:#a50d26}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.1)}
+
+  /* İstatistikler */
+  .stats{margin-top:-44px;position:relative;z-index:2}
+  .stats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .stat{background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:0 8px 24px rgba(15,42,74,.09);text-align:center}
+  .stat .num{font-size:2.2rem;font-weight:800;color:var(--navy)}
+  .stat .lbl{color:var(--muted);font-weight:600;font-size:.9rem}
+  .stat .ico{font-size:1.6rem}
+
+  /* Bölümler */
+  section{padding:70px 0}
+  .sec-head{margin-bottom:30px}
+  .sec-head span{color:var(--red);font-weight:700;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase}
+  .sec-head h2{font-size:1.9rem;color:var(--navy)}
+  .card{background:var(--card);border-radius:var(--radius);border:1px solid var(--line);padding:24px}
+
+  /* Haber & Duyuru */
+  .news-layout{display:grid;grid-template-columns:2fr 1fr;gap:24px}
+  .news-item{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
+  .news-item:last-child{border-bottom:none}
+  .date{flex:0 0 66px;height:66px;background:var(--bg);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line)}
+  .date b{font-size:1.4rem;color:var(--red);line-height:1}
+  .date small{font-size:.72rem;color:var(--muted);font-weight:600;text-transform:uppercase}
+  .news-item h3{font-size:1rem;color:var(--text);font-weight:600}
+  .news-item:hover h3{color:var(--red)}
+  .news-item p{font-size:.85rem;color:var(--muted)}
+  .tag{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:6px;background:#e8eef8;color:var(--navy-2);margin-bottom:4px}
+  .tag.duyuru{background:#fde8eb;color:var(--red)}
+  .filter{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+  .filter button{border:1px solid var(--line);background:#fff;padding:6px 14px;border-radius:999px;font-weight:600;cursor:pointer;color:var(--navy);font-size:.85rem}
+  .filter button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .empty{color:var(--muted);font-size:.92rem;padding:14px;background:var(--bg);border-radius:10px;text-align:center}
+  h3.box-title{color:var(--navy);font-size:1.1rem;margin-bottom:6px}
+
+  /* Hakkında */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .info-list{list-style:none}
+  .info-list li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+  .info-list li:last-child{border-bottom:none}
+  .info-list span{color:var(--muted)}
+  .info-list b{color:var(--navy);text-align:right}
+  .fac-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+  .fac{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;align-items:center;gap:12px}
+  .fac .e{font-size:1.6rem}
+  .fac b{display:block;color:var(--navy);font-size:1.2rem;line-height:1}
+  .fac small{color:var(--muted);font-size:.83rem}
+  .note{margin-top:18px;font-size:.88rem;color:var(--muted);background:#fff8e6;border:1px solid #f3dfa6;border-radius:10px;padding:12px 14px}
+
+  /* Bağlantılar */
+  .links-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .link-card{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;transition:.2s}
+  .link-card:hover{border-color:var(--red);transform:translateY(-2px);box-shadow:0 6px 16px rgba(15,42,74,.08)}
+  .link-card .i{width:42px;height:42px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-size:1.3rem;flex:0 0 42px}
+  .link-card b{display:block;color:var(--navy);font-size:.95rem}
+  .link-card small{color:var(--muted);font-size:.8rem}
+  .alt{background:#fff}
+
+  /* İletişim */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:24px}
+  .c-row{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .c-row:last-child{border-bottom:none}
+  .c-row .i{font-size:1.4rem}
+  .c-row b{display:block;color:var(--navy)}
+  .c-row a{color:var(--red);font-weight:600;text-decoration:none}
+  .map{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:340px;background:#e9eef5}
+  .map iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+
+  /* Footer */
+  footer{background:var(--navy);color:#bccbe0;padding:50px 0 24px}
+  .f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+  footer h4{color:#fff;margin-bottom:12px}
+  footer ul{list-style:none}
+  footer li{margin-bottom:7px}
+  footer a{text-decoration:none;color:#bccbe0}
+  footer a:hover{color:#fff}
+  .copy{border-top:1px solid rgba(255,255,255,.12);margin-top:34px;padding-top:18px;font-size:.82rem;text-align:center}
+
+  @media (max-width:900px){
+    nav{position:absolute;top:74px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);display:none}
+    nav.open{display:block}
+    nav ul{flex-direction:column;padding:10px 20px}
+    .menu-btn{display:block}
+    .stats .grid{grid-template-columns:repeat(2,1fr)}
+    .news-layout,.about-grid,.contact-grid,.f-grid{grid-template-columns:1fr}
+    .topbar .hide-sm{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="notice" role="note">ℹ️ Bu site bir öğrenci projesidir, okulun resmi internet sitesi değildir. Resmi site: <a href="https://cekmekoyanadolulisesi.meb.k12.tr/" target="_blank" rel="noopener">cekmekoyanadolulisesi.meb.k12.tr</a></div>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>📍 Güngören Mah. Pelit Sk. No: 32/3 Çekmeköy / İstanbul</span>
+    <span><a href="tel:02167711510">📞 0216 771 15 10</a> <span class="hide-sm">&nbsp;|&nbsp; 🕘 09:00 – 16:00</span></span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#anasayfa" class="brand">
+      <div class="emblem">ÇAL</div>
+      <div>
+        <small>T.C. MİLLÎ EĞİTİM BAKANLIĞI · ÇEKMEKÖY</small>
+        <strong>Çekmeköy Anadolu Lisesi</strong>
+      </div>
+    </a>
+    <button class="menu-btn" aria-label="Menü" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+    <nav id="nav">
+      <ul>
+        <li><a href="#anasayfa">Anasayfa</a></li>
+        <li><a href="#haberler">Haberler</a></li>
+        <li><a href="#hakkinda">Okulumuz</a></li>
+        <li><a href="#imkanlar">İmkânlar</a></li>
+        <li><a href="#baglantilar">Bağlantılar</a></li>
+        <li><a href="#iletisim">İletişim</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="anasayfa">
+  <div class="wrap">
+    <span class="badge">🎓 2026–2027 Eğitim-Öğretim Yılı · Yeni Okulumuz</span>
+    <h1>Çekmeköy Anadolu Lisesi'ne<br>Hoş Geldiniz</h1>
+    <p>Bu yıl kapılarını açan okulumuz; tam gün eğitim, İngilizce yabancı dil programı, laboratuvarları ve modern derslikleriyle öğrencilerini geleceğe hazırlıyor.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://okulrandevu.meb.gov.tr" target="_blank" rel="noopener">📅 Okuldan Randevu Al</a>
+      <a class="btn btn-ghost" href="#haberler">Haberler &amp; Duyurular</a>
+    </div>
+  </div>
+</div>
+
+<!-- SAYILARLA OKUL -->
+<div class="stats">
+  <div class="wrap">
+    <div class="grid">
+      <div class="stat"><div class="ico">🏫</div><div class="num">40</div><div class="lbl">Derslik</div></div>
+      <div class="stat"><div class="ico">👩‍🏫</div><div class="num">9</div><div class="lbl">Öğretmen</div></div>
+      <div class="stat"><div class="ico">🧑‍🎓</div><div class="num">177</div><div class="lbl">Öğrenci</div></div>
+      <div class="stat"><div class="ico">🎯</div><div class="num">168</div><div class="lbl">Kontenjan</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- HABERLER & DUYURULAR -->
+<section id="haberler">
+  <div class="wrap">
+    <div class="sec-head"><span>Güncel</span><h2>Haberler &amp; Duyurular</h2></div>
+    <div class="news-layout">
+      <div class="card">
+        <div class="filter">
+          <button class="active" data-f="hepsi">Tümü</button>
+          <button data-f="haber">Haberler</button>
+          <button data-f="duyuru">Duyurular</button>
+        </div>
+        <div id="newsList">
+          <a class="news-item" data-t="haber" href="https://cekmekoyanadolulisesi.meb.k12.tr/" target="_blank" rel="noopener">
+            <div class="date"><b>28</b><small>Kas 2026</small></div>
+            <div><span class="tag">Haber</span><h3>30 Kasım 2026 Tarihinden İtibaren Geçerli Sınıf Ders Programları</h3><p>Güncel sınıf ders programları yayımlandı.</p></div>
+          </a>
+          <a class="news-item" data-t="haber" href="https://cekmekoyanadolulisesi.meb.k12.tr/" target="_blank" rel="noopener">
+            <div class="date"><b>18</b><small>Kas 2026</small></div>
+            <div><span class="tag">Haber</span><h3>2026-2027 Eğitim-Öğretim Yılı 1. Dönem 1. Yazılı Mazeret Sınav Takvimi</h3><p>Mazeret sınavlarının takvimi açıklandı.</p></div>
+          </a>
+          <a class="news-item" data-t="haber" href="https://cekmekoyanadolulisesi.meb.k12.tr/" target="_blank" rel="noopener">
+            <div class="date"><b>24</b><small>Eki 2026</small></div>
+            <div><span class="tag">Haber</span><h3>2026-2027 Eğitim-Öğretim Yılı 1. Dönem 1. Ortak Yazılı Sınav Tarihleri</h3><p>Ortak yazılı sınav tarihleri belirlendi.</p></div>
+          </a>
+          <a class="news-item" data-t="duyuru" href="https://cekmekoyanadolulisesi.meb.k12.tr/" target="_blank" rel="noopener">
+            <div class="date"><b>21</b><small>Eki 2026</small></div>
+            <div><span class="tag duyuru">Duyuru</span><h3>2026-2027 Eğitim-Öğretim Yılı Okul Aile Birliği Olağan Genel Kurul Toplantısı</h3><p>Tüm velilerimiz davetlidir.</p></div>
+          </a>
+          <a class="news-item" data-t="haber" href="https://cekmekoyanadolulisesi.meb.k12.tr/" target="_blank" rel="noopener">
+            <div class="date"><b>17</b><small>Eki 2026</small></div>
+            <div><span class="tag">Haber</span><h3>19 Ekim 2026 Tarihi İtibariyle Geçerli Sınıf Ders Programları</h3><p>Güncellenen sınıf ders programları.</p></div>
+          </a>
+          <a class="news-item" data-t="haber" href="https://cekmekoyanadolulisesi.meb.k12.tr/" target="_blank" rel="noopener">
+            <div class="date"><b>10</b><small>Eki 2026</small></div>
+            <div><span class="tag">Haber</span><h3>12 Ekim 2026 Tarihinden İtibaren Geçerli Sınıf Ders Programları</h3><p>Sınıf ders programları yayımlandı.</p></div>
+          </a>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <div class="card">
+          <h3 class="box-title">📌 Duyurular</h3>
+          <a class="news-item" href="https://cekmekoyanadolulisesi.meb.k12.tr/" target="_blank" rel="noopener">
+            <div class="date"><b>21</b><small>Eki 2026</small></div>
+            <div><h3>Okul Aile Birliği Olağan Genel Kurul Toplantısı</h3><p>2026-2027 Eğitim-Öğretim Yılı</p></div>
+          </a>
+        </div>
+        <div class="card">
+          <h3 class="box-title">🎉 Etkinlikler</h3>
+          <p class="empty">Henüz etkinlik kaydı bulunmamaktadır.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HAKKINDA -->
+<section id="hakkinda" class="alt">
+  <div class="wrap">
+    <div class="sec-head"><span>Okulumuz</span><h2>Okulumuz Hakkında</h2></div>
+    <div class="about-grid">
+      <div class="card">
+        <h3 class="box-title">📚 Eğitim ve Çalışma Düzeni</h3>
+        <ul class="info-list">
+          <li><span>Okul Türü</span><b>Anadolu Lisesi</b></li>
+          <li><span>Öğretim Şekli</span><b>Tam Gün</b></li>
+          <li><span>Çalışma Saatleri</span><b>09:00 – 16:00</b></li>
+          <li><span>Yabancı Dil</span><b>İngilizce</b></li>
+          <li><span>Kontenjan</span><b>168</b></li>
+          <li><span>Servis Firması</span><b>YILMAZ TUR</b></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 class="box-title">🏛️ Genel Bilgiler</h3>
+        <ul class="info-list">
+          <li><span>Bağlı Olduğu Kurum</span><b>T.C. Millî Eğitim Bakanlığı</b></li>
+          <li><span>İl / İlçe</span><b>İstanbul / Çekmeköy</b></li>
+          <li><span>Öğretmen Sayısı</span><b>9</b></li>
+          <li><span>Öğrenci Sayısı</span><b>177</b></li>
+          <li><span>Isınma</span><b>Kalorifer</b></li>
+          <li><span>İnternet</span><b>Fatih Projesi – Fiber</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FİZİKİ İMKANLAR -->
+<section id="imkanlar">
+  <div class="wrap">
+    <div class="sec-head"><span>Fiziki İmkânlar</span><h2>Okulumuzun Olanakları</h2></div>
+    <div class="fac-grid">
+      <div class="fac"><span class="e">🏫</span><div><b>40</b><small>Derslik</small></div></div>
+      <div class="fac"><span class="e">🎭</span><div><b>1</b><small>Çok Amaçlı Salon</small></div></div>
+      <div class="fac"><span class="e">🏀</span><div><b>1</b><small>Spor Salonu</small></div></div>
+      <div class="fac"><span class="e">⚗️</span><div><b>1</b><small>Kimya Laboratuvarı</small></div></div>
+      <div class="fac"><span class="e">🧬</span><div><b>1</b><small>Biyoloji Laboratuvarı</small></div></div>
+      <div class="fac"><span class="e">🔭</span><div><b>2</b><small>Fizik Laboratuvarı</small></div></div>
+      <div class="fac"><span class="e">💻</span><div><b>1</b><small>BT Sınıfı</small></div></div>
+      <div class="fac"><span class="e">🎵</span><div><b>1</b><small>Müzik Sınıfı</small></div></div>
+      <div class="fac"><span class="e">🎨</span><div><b>2</b><small>Resim Sınıfı</small></div></div>
+      <div class="fac"><span class="e">📖</span><div><b>1</b><small>Kütüphane</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BAĞLANTILAR -->
+<section id="baglantilar" class="alt">
+  <div class="wrap">
+    <div class="sec-head"><span>Hızlı Erişim</span><h2>Bağlantılar</h2></div>
+    <div class="links-grid">
+      <a class="link-card" href="https://okulrandevu.meb.gov.tr" target="_blank" rel="noopener"><div class="i">📅</div><div><b>Okuldan Randevu Al</b><small>okulrandevu.meb.gov.tr</small></div></a>
+      <a class="link-card" href="https://e-okul.meb.gov.tr/" target="_blank" rel="noopener"><div class="i">🗂️</div><div><b>e-Okul Yönetim Bilgi Sistemi</b><small>e-okul.meb.gov.tr</small></div></a>
+      <a class="link-card" href="https://e-okul.meb.gov.tr/" target="_blank" rel="noopener"><div class="i">👨‍👩‍👧</div><div><b>e-Okul Veli Bilgilendirme Sistemi</b><small>e-okul.meb.gov.tr</small></div></a>
+      <a class="link-card" href="http://mebbis.meb.gov.tr/" target="_blank" rel="noopener"><div class="i">🖥️</div><div><b>MEB Bilişim Sistemleri</b><small>mebbis.meb.gov.tr</small></div></a>
+      <a class="link-card" href="https://www.turkiye.gov.tr/" target="_blank" rel="noopener"><div class="i">🇹🇷</div><div><b>e-Devlet Kapısı</b><small>turkiye.gov.tr</small></div></a>
+      <a class="link-card" href="http://www.meb.gov.tr/duyurular/duyurular2012/basinmus/mebim.php" target="_blank" rel="noopener"><div class="i">☎️</div><div><b>444 0 MEB</b><small>MEB İletişim Merkezi</small></div></a>
+      <a class="link-card" href="http://sgb.meb.gov.tr/www/resmi-istatistikler/icerik/64" target="_blank" rel="noopener"><div class="i">📊</div><div><b>MEB İstatistiki Bilgileri</b><small>sgb.meb.gov.tr</small></div></a>
+      <a class="link-card" href="https://www.cimer.gov.tr/" target="_blank" rel="noopener"><div class="i">✉️</div><div><b>CİMER</b><small>Cumhurbaşkanlığı İletişim Merkezi</small></div></a>
+    </div>
+
+    <div class="sec-head" style="margin-top:44px"><span>Projeler</span><h2>Katıldığımız Projeler</h2></div>
+    <div class="links-grid">
+      <a class="link-card" href="http://fatihprojesi.meb.gov.tr/" target="_blank" rel="noopener"><div class="i">💡</div><div><b>Fatih Projesi</b><small>fatihprojesi.meb.gov.tr</small></div></a>
+      <a class="link-card" href="http://okullarhayatolsun.meb.gov.tr/" target="_blank" rel="noopener"><div class="i">🌱</div><div><b>Okullar Hayat Olsun</b><small>okullarhayatolsun.meb.gov.tr</small></div></a>
+      <a class="link-card" href="http://www.guvenlicocuk.org.tr/" target="_blank" rel="noopener"><div class="i">🛡️</div><div><b>Güvenli İnternet</b><small>guvenlicocuk.org.tr</small></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- İLETİŞİM -->
+<section id="iletisim">
+  <div class="wrap">
+    <div class="sec-head"><span>Bize Ulaşın</span><h2>İletişim</h2></div>
+    <div class="contact-grid">
+      <div class="card">
+        <div class="c-row"><span class="i">📍</span><div><b>Adres</b>Güngören Mah. Pelit Sk. No: 32/3<br>Çekmeköy / İstanbul<br><a href="https://www.google.com/maps/search/?api=1&query=G%C3%BCng%C3%B6ren+Mah.+Pelit+Sk.+No%3A32+%C3%87ekmek%C3%B6y+%C4%B0stanbul" target="_blank" rel="noopener">Haritada aç →</a></div></div>
+        <div class="c-row"><span class="i">📞</span><div><b>Telefon</b><a href="tel:02167711510">0216 771 15 10</a></div></div>
+        <div class="c-row"><span class="i">✉️</span><div><b>E-posta</b><a href="https://cekmekoyanadolulisesi.meb.k12.tr/tema/eposta/eposta_gonder.php" target="_blank" rel="noopener">E-posta göndermek için tıklayın</a></div></div>
+        <div class="c-row"><span class="i">🌐</span><div><b>Web</b><a href="https://cekmekoyanadolulisesi.meb.k12.tr" target="_blank" rel="noopener">cekmekoyanadolulisesi.meb.k12.tr</a></div></div>
+        <div class="c-row"><span class="i">🕘</span><div><b>Çalışma Saatleri</b>09:00 – 16:00</div></div>
+        <div class="c-row"><span class="i">🚌</span><div><b>Okul Servisi</b>YILMAZ TUR</div></div>
+      </div>
+      <div class="map">
+        <iframe title="Okul konumu" loading="lazy" src="https://maps.google.com/maps?q=G%C3%BCng%C3%B6ren+Mah.+Pelit+Sk.+%C3%87ekmek%C3%B6y+%C4%B0stanbul&z=16&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <h4>Çekmeköy Anadolu Lisesi</h4>
+        <p>T.C. Millî Eğitim Bakanlığı'na bağlı, 2026–2027 eğitim-öğretim yılında açılan tam gün eğitim veren Anadolu lisesi.</p>
+        <p style="margin-top:10px">📍 Güngören Mah. Pelit Sk. No: 32/3 Çekmeköy / İstanbul<br>📞 0216 771 15 10</p>
+      </div>
+      <div>
+        <h4>Sayfalar</h4>
+        <ul>
+          <li><a href="#anasayfa">Anasayfa</a></li>
+          <li><a href="#haberler">Haberler &amp; Duyurular</a></li>
+          <li><a href="#hakkinda">Okulumuz Hakkında</a></li>
+          <li><a href="#imkanlar">Fiziki İmkânlar</a></li>
+          <li><a href="#iletisim">İletişim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hızlı Erişim</h4>
+        <ul>
+          <li><a href="https://e-okul.meb.gov.tr/" target="_blank" rel="noopener">e-Okul</a></li>
+          <li><a href="https://okulrandevu.meb.gov.tr" target="_blank" rel="noopener">Okul Randevu</a></li>
+          <li><a href="http://mebbis.meb.gov.tr/" target="_blank" rel="noopener">MEBBİS</a></li>
+          <li><a href="https://www.turkiye.gov.tr/" target="_blank" rel="noopener">e-Devlet</a></li>
+          <li><a href="https://www.cimer.gov.tr/" target="_blank" rel="noopener">CİMER</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">Öğrenci projesidir · Resmi site değildir · Resmi site: <a href="https://cekmekoyanadolulisesi.meb.k12.tr/" target="_blank" rel="noopener">cekmekoyanadolulisesi.meb.k12.tr</a></div>
+  </div>
+</footer>
+
+<script>
+  // Haber filtresi
+  document.querySelectorAll('.filter button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.filter button').forEach(function(b){b.classList.remove('active')});
+      btn.classList.add('active');
+      var f = btn.getAttribute('data-f');
+      document.querySelectorAll('#newsList .news-item').forEach(function(item){
+        item.style.display = (f === 'hepsi' || item.getAttribute('data-t') === f) ? '' : 'none';
+      });
+    });
+  });
+  // Mobilde menü linkine tıklanınca menüyü kapat
+  document.querySelectorAll('#nav a').forEach(function(a){
+    a.addEventListener('click', function(){ document.getElementById('nav').classList.remove('open'); });
+  });
+</script>
+</body>
+</html>
