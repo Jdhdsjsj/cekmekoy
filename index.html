@@ -93,6 +93,26 @@
   .meta-row span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:.88rem;font-weight:600;color:var(--navy)}
   .past{display:inline-block;font-size:.72rem;font-weight:700;background:#eef1f6;color:var(--muted);padding:2px 8px;border-radius:6px;margin-left:6px;vertical-align:middle}
   @media (max-width:900px){.agenda{columns:1}}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .tabs button{border:1px solid var(--line);background:#fff;padding:9px 18px;border-radius:999px;font-weight:700;cursor:pointer;color:var(--navy);font-size:.95rem;min-height:40px}
+  .tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
+  .tt-wrap{overflow-x:auto}
+  .tt{width:100%;border-collapse:collapse;min-width:560px;font-size:.92rem}
+  .tt th,.tt td{border:1px solid var(--line);padding:8px 6px;text-align:center}
+  .tt thead th{background:var(--navy);color:#fff;font-weight:600}
+  .tt tbody th{background:var(--bg);text-align:left;white-space:nowrap;font-weight:600;color:var(--navy)}
+  .tt tbody th small{display:block;color:var(--muted);font-weight:500;font-size:.75rem}
+  .tt td{font-weight:600}
+  .tt .today{background:#fff4d6}
+  .tt thead th.today{background:var(--gold);color:var(--navy)}
+  .tt td.now{background:var(--red);color:#fff}
+  .tt tr.lunch td{background:var(--bg);color:var(--muted);font-weight:500;font-size:.8rem;padding:4px}
+  .tt-note{font-size:.85rem;color:var(--muted);margin-top:10px}
+  .tt-note a,.nl{color:var(--red);font-weight:600;text-decoration:none}
+  .legend{margin-top:12px}.legend summary{cursor:pointer;font-weight:600;color:var(--navy)}
+  .lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px 16px;margin-top:10px;font-size:.88rem}
+  .lg b{display:inline-block;min-width:46px;color:var(--red)}
+  .exl{font-size:.92rem;margin-bottom:12px}.exl em{color:var(--muted);font-style:normal;font-size:.85rem}
   /* Hakkında */
   .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
   .info-list{list-style:none}
@@ -209,12 +229,33 @@
 </div>
 
 
-<section id="ders-programi" style="padding:50px 0 0">
+<section id="ders-programi" style="padding:60px 0 0">
   <div class="wrap">
-    <div class="links-grid">
-      <a class="link-card" href="https://cekmekoyanadolulisesi.meb.k12.tr/meb_iys_dosyalar/34/38/777264/dosyalar/2026_11/6b0b02a22f1c4952236429_30_KASIM_2026_SINIF_DERS_PROGRAMLARI.pdf" target="_blank" rel="noopener"><div class="i">🗓️</div><div><b>Güncel Sınıf Ders Programları</b><small>30 Kasım 2026'dan itibaren geçerli · PDF</small></div></a>
-      <a class="link-card" href="https://cekmekoyanadolulisesi.meb.k12.tr/meb_iys_dosyalar/34/38/777264/dosyalar/2026_10/6adc9dbbaea84565186136_1ORTAK_SINAV_TAR%C4%B0HLER%C4%B0.pdf" target="_blank" rel="noopener"><div class="i">📝</div><div><b>1. Dönem 1. Ortak Yazılı Sınav Tarihleri</b><small>2026-2027 · PDF</small></div></a>
-      <a class="link-card" href="https://cekmekoyanadolulisesi.meb.k12.tr/meb_iys_dosyalar/34/38/777264/dosyalar/2026_11/6afde32f5387b003683749_%C3%87AL_1D%C3%96NEM_1_YAZILI_MAZERET_SINAV_TAKV%C4%B0M%C4%B0.pdf" target="_blank" rel="noopener"><div class="i">⏰</div><div><b>1. Dönem 1. Yazılı Mazeret Sınav Takvimi</b><small>2026-2027 · PDF</small></div></a>
+    <div class="sec-head"><span>30 Kasım 2026'dan itibaren geçerli</span><h2>Sınıf Ders Programları</h2></div>
+    <div class="card">
+      <div class="tabs" id="tabs"></div>
+      <div class="tt-wrap"><table class="tt" id="tt"></table></div>
+      <p class="tt-note">Bugünün sütunu ve şu anki ders vurgulanır. Program okulun yayımladığı PDF'ten aktarılmıştır, kesin bilgi için <a href="https://cekmekoyanadolulisesi.meb.k12.tr/meb_iys_dosyalar/34/38/777264/dosyalar/2026_11/6b0b02a22f1c4952236429_30_KASIM_2026_SINIF_DERS_PROGRAMLARI.pdf" target="_blank" rel="noopener">resmi PDF'e bakın ↗</a>.</p>
+      <details class="legend"><summary>Ders kısaltmaları</summary>
+        <div class="lg">
+          <span><b>TDE</b> Türk Dili ve Edebiyatı</span><span><b>MAT</b> Matematik</span><span><b>FİZ</b> Fizik</span><span><b>KİM</b> Kimya</span><span><b>BİY</b> Biyoloji</span><span><b>TAR</b> Tarih</span><span><b>COĞ</b> Coğrafya</span><span><b>İNG</b> İngilizce</span><span><b>DİN</b> Din Kültürü ve Ahlâk Bilgisi</span><span><b>MÜZ</b> Müzik</span><span><b>BED</b> Beden Eğitimi</span><span><b>SAĞ</b> Sağlık Bilgisi ve Trafik Kültürü</span><span><b>SBÇ</b> Sosyal Bilim Çalışmaları</span><span><b>MTAH</b> Metin Tahlilleri</span><span><b>TDB</b> Temel Dini Bilgiler</span><span><b>ADB</b> Adab-ı Muaşeret</span><span><b>REH</b> Rehberlik</span><span><b>SPR</b> PDF'teki kısaltma</span>
+        </div>
+      </details>
+    </div>
+
+    <div class="about-grid" style="margin-top:24px">
+      <div class="card">
+        <h3 class="box-title">📝 1. Dönem 1. Ortak Yazılı Sınavlar (9. sınıflar) <span class="past">Tamamlandı</span></h3>
+        <div class="meta-row"><span>📅 3 – 13 Kasım 2026</span></div>
+        <p class="exl">Biyoloji, Kimya, Matematik, Fizik, Sağlık Bilgisi ve Trafik Kültürü, Türk Dili ve Edebiyatı, TDE Dinleme, İngilizce <em>(2. ders)</em> · Adab-ı Muaşeret, Tarih, Sosyal Bilim Çalışmaları, Metin Tahlilleri, Temel Dini Bilgiler, Coğrafya, Din Kültürü ve Ahlâk Bilgisi, İngilizce Dinleme <em>(4. ders)</em></p>
+        <a class="nl" href="https://cekmekoyanadolulisesi.meb.k12.tr/meb_iys_dosyalar/34/38/777264/dosyalar/2026_10/6adc9dbbaea84565186136_1ORTAK_SINAV_TAR%C4%B0HLER%C4%B0.pdf" target="_blank" rel="noopener">📄 Ders-gün eşleşmeli takvim (PDF) ↗</a>
+      </div>
+      <div class="card">
+        <h3 class="box-title">⏰ 1. Dönem 1. Yazılı Mazeret Sınavları <span class="past">Tamamlandı</span></h3>
+        <div class="meta-row"><span>📅 23 – 27 Kasım 2026</span></div>
+        <p class="exl">Matematik, Biyoloji, Coğrafya, İngilizce, Fizik <em>(3. ders)</em> · Sağlık Bilgisi, Türk Dili ve Edebiyatı, Kimya, Temel Dini Bilgiler <em>(4. ders)</em> · Din Kültürü ve Ahlâk Bilgisi, Tarih, Sosyal Bilim Çalışmaları, Metin Tahlilleri, Adab-ı Muaşeret <em>(7. ders)</em></p>
+        <a class="nl" href="https://cekmekoyanadolulisesi.meb.k12.tr/meb_iys_dosyalar/34/38/777264/dosyalar/2026_11/6afde32f5387b003683749_%C3%87AL_1D%C3%96NEM_1_YAZILI_MAZERET_SINAV_TAKV%C4%B0M%C4%B0.pdf" target="_blank" rel="noopener">📄 Ders-gün eşleşmeli takvim (PDF) ↗</a>
+      </div>
     </div>
   </div>
 </section>
@@ -476,6 +517,30 @@
   document.querySelectorAll('#nav a').forEach(function(a){
     a.addEventListener('click', function(){ document.getElementById('nav').classList.remove('open'); });
   });
+
+  // Ders programı
+  (function(){
+    var D={"9-A": [["KİM", "BİY", "İNG", "MAT", "TDE"], ["KİM", "BİY", "İNG", "MAT", "TDE"], ["TDB", "TDE", "MÜZ", "SBÇ", "FİZ"], ["SAĞ", "REH", "MÜZ", "SBÇ", "FİZ"], ["TDE", "MAT", "COĞ", "İNG", "MAT"], ["TDE", "MAT", "COĞ", "İNG", "MAT"], ["BED", "TAR", "DİN", "MTAH", "ADB"], ["BED", "TAR", "DİN", "MTAH", "SPR"]], "9-B": [["BİY", "ADB", "SAĞ", "COĞ", "FİZ"], ["BİY", "TDE", "REH", "COĞ", "FİZ"], ["İNG", "KİM", "İNG", "MAT", "SBÇ"], ["İNG", "KİM", "İNG", "MAT", "SBÇ"], ["MAT", "TAR", "MAT", "TDE", "DİN"], ["MAT", "TAR", "MAT", "TDE", "DİN"], ["MTAH", "BED", "TDE", "MÜZ", "SPR"], ["MTAH", "BED", "TDE", "MÜZ", "TDB"]], "9-C": [["İNG", "COĞ", "SBÇ", "KİM", "İNG"], ["İNG", "COĞ", "SBÇ", "KİM", "İNG"], ["SPR", "MAT", "BİY", "TDE", "MAT"], ["REH", "MAT", "BİY", "TDE", "MAT"], ["DİN", "ADB", "TDE", "MÜZ", "FİZ"], ["DİN", "TDB", "SAĞ", "MÜZ", "FİZ"], ["TDE", "MTAH", "MAT", "BED", "TAR"], ["TDE", "MTAH", "MAT", "BED", "TAR"]], "9-D": [["SPR", "REH", "MAT", "DİN", "COĞ"], ["TDE", "TDB", "MAT", "DİN", "COĞ"], ["SAĞ", "MTAH", "TDE", "KİM", "İNG"], ["ADB", "MTAH", "TDE", "KİM", "İNG"], ["FİZ", "İNG", "MÜZ", "MAT", "TDE"], ["FİZ", "İNG", "MÜZ", "MAT", "TDE"], ["SBÇ", "MAT", "BİY", "TAR", "BED"], ["SBÇ", "MAT", "BİY", "TAR", "BED"]], "9-E": [["MAT", "KİM", "TDE", "İNG", "MAT"], ["MAT", "KİM", "SAĞ", "İNG", "MAT"], ["TDE", "BİY", "MAT", "TAR", "SPR"], ["TDE", "BİY", "MAT", "TAR", "REH"], ["COĞ", "BED", "TDB", "FİZ", "MTAH"], ["COĞ", "BED", "ADB", "FİZ", "MTAH"], ["DİN", "İNG", "MÜZ", "TDE", "SBÇ"], ["DİN", "İNG", "MÜZ", "TDE", "SBÇ"]]};
+    var H=[["09:00","09:40"],["09:50","10:30"],["10:40","11:20"],["11:30","12:10"],["12:20","13:00"],["13:40","14:20"],["14:30","15:10"],["15:20","16:00"]];
+    var G=["Pazartesi","Salı","Çarşamba","Perşembe","Cuma"];
+    var tabs=document.getElementById('tabs'),tt=document.getElementById('tt');
+    var cur='9-A';try{cur=localStorage.getItem('cal-sinif')||cur}catch(e){}
+    if(!D[cur])cur='9-A';
+    function m(t){var a=t.split(':');return +a[0]*60+ +a[1]}
+    function draw(){
+      tabs.innerHTML=Object.keys(D).map(function(k){return '<button class="'+(k===cur?'on':'')+'" data-k="'+k+'">'+k+'</button>'}).join('');
+      var now=new Date(),wd=now.getDay()-1,mm=now.getHours()*60+now.getMinutes();
+      var h='<thead><tr><th>Ders</th>'+G.map(function(g,i){return '<th class="'+(i===wd?'today':'')+'">'+g+'</th>'}).join('')+'</tr></thead><tbody>';
+      D[cur].forEach(function(r,i){
+        if(i===5)h+='<tr class="lunch"><td colspan="6">Öğle arası · 13:00 – 13:40</td></tr>';
+        var isNow=mm>=m(H[i][0])&&mm<m(H[i][1]);
+        h+='<tr><th>'+(i+1)+'. ders<small>'+H[i][0]+' – '+H[i][1]+'</small></th>'+r.map(function(c,j){return '<td class="'+(j===wd?(isNow?'now':'today'):'')+'">'+c+'</td>'}).join('')+'</tr>';
+      });
+      tt.innerHTML=h+'</tbody>';
+    }
+    tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=b.getAttribute('data-k');try{localStorage.setItem('cal-sinif',cur)}catch(e){}draw()});
+    draw();setInterval(draw,60000);
+  })();
 </script>
 </body>
 </html>
