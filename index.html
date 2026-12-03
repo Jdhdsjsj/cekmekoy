@@ -141,6 +141,28 @@ footer b{color:var(--ink);display:block;margin-bottom:8px}
 footer ul{list-style:none}footer li{margin-bottom:5px}footer a{text-decoration:none}footer a:hover{color:var(--red)}
 .copy{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:14px}
 .copy a{color:var(--red)}
+.nowbox{margin-top:26px;border-top:1px solid var(--rule);padding-top:16px;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px 14px;align-items:center}
+.nowbox label{font-weight:600;color:var(--muted);font-size:15px}
+.nowbox select{font:700 16px Archivo,sans-serif;min-height:44px;padding:0 10px;border:1.5px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink)}
+#nowTxt{font-size:16px;line-height:1.35}#nowTxt b{color:var(--red)}
+ol.cal{list-style:none;border-top:1px solid var(--rule)}
+ol.cal li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) auto;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+ol.cal .d{font-family:Archivo,sans-serif;font-stretch:80%;font-weight:700;font-size:19px;white-space:nowrap}
+ol.cal .st{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+ol.cal li.past{color:var(--muted)}ol.cal li.past .d{color:var(--muted)}
+ol.cal li.cur{background:var(--soft);margin:0 -12px;padding-left:12px;padding-right:12px}ol.cal li.cur .st{color:var(--red)}
+ol.cal li.next .st{color:var(--ink)}
+.count b{display:block;font-family:Archivo,sans-serif;font-stretch:78%;font-size:56px;font-weight:800;line-height:1;color:var(--red)}
+.count span{display:block;font-weight:600;margin-top:6px}
+.faq details{border-bottom:1px solid var(--rule);margin:0}.faq details:first-child{border-top:1px solid var(--rule)}
+.faq summary{font-weight:700;font-size:18px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";color:var(--red);font-weight:700}.faq details[open] summary::after{content:"–"}
+.faq summary::-webkit-details-marker{display:none}
+.faq p{padding:0 0 18px;max-width:46em}.faq a,.small a{color:var(--red);font-weight:600}
+ul.lines{list-style:none;margin:10px 0 12px}ul.lines li{padding:8px 0;border-bottom:1px solid var(--rule)}
+ul.lines b{display:inline-block;min-width:64px;font-family:Archivo,sans-serif;color:var(--red)}
+.small{font-size:15px;color:var(--muted)}
+@media (max-width:600px){ol.cal li{grid-template-columns:minmax(0,1fr) auto}ol.cal .d{grid-column:1/-1}.nowbox{grid-template-columns:auto minmax(0,1fr)}#nowTxt{grid-column:1/-1}}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media (max-width:1000px){nav{display:none;position:absolute;top:66px;left:0;right:0;background:var(--bg);border-bottom:2px solid var(--ink)}nav.open{display:block}nav ul{flex-direction:column;padding:8px max(4vw,16px)}.mb{display:block}.tel{display:none}}
 @media (max-width:900px){.grid2,.half{grid-template-columns:minmax(0,1fr)}ul.fac{grid-template-columns:repeat(2,minmax(0,1fr))}footer .w{grid-template-columns:minmax(0,1fr)}}
@@ -159,9 +181,11 @@ footer ul{list-style:none}footer li{margin-bottom:5px}footer a{text-decoration:n
     </a>
     <nav id="nav"><ul>
       <li><a href="#pano">Duyurular</a></li>
+      <li><a href="#takvim">Takvim</a></li>
       <li><a href="#ders-programi">Ders programı</a></li>
       <li><a href="#hakkinda">Okulumuz</a></li>
       <li><a href="#baglantilar">Bağlantılar</a></li>
+      <li><a href="#sss">Sık sorulanlar</a></li>
       <li><a href="#iletisim">İletişim</a></li>
     </ul></nav>
     <a class="tel" href="tel:02167711510">0216 771 15 10</a>
@@ -179,6 +203,11 @@ footer ul{list-style:none}footer li{margin-bottom:5px}footer a{text-decoration:n
       <div class="acts">
         <a class="btn b1" href="#ders-programi">Ders programına bak</a>
         <a class="btn b2" href="https://okulrandevu.meb.gov.tr" target="_blank" rel="noopener">Okuldan randevu al</a>
+      </div>
+      <div class="nowbox" aria-live="polite">
+        <label for="nowSel">Sınıfım</label>
+        <select id="nowSel"></select>
+        <div id="nowTxt"></div>
       </div>
     </div>
     <svg class="scene" viewBox="0 0 560 430" role="img" aria-label="Okul binası çizimi">
@@ -270,6 +299,21 @@ footer ul{list-style:none}footer li{margin-bottom:5px}footer a{text-decoration:n
   </div>
 </section>
 
+
+<section class="band" id="takvim">
+  <div class="w">
+    <div class="sh"><h2>2026–2027 çalışma takvimi</h2><small>MEB çalışma takvimi genelgesi, 13 Haziran 2026</small></div>
+    <div class="grid2">
+      <ol class="cal" id="cal"></ol>
+      <aside class="side">
+        <div><h3 class="t">Sıradaki önemli tarih</h3><div class="count" id="count"></div></div>
+        <div><p>Tarihler Millî Eğitim Bakanlığının 2026–2027 Eğitim ve Öğretim Yılı Çalışma Takvimi'nden alınmıştır. Okula özel değişiklikler (resmî tatiller, sınav haftaları) okul tarafından ayrıca duyurulur.</p>
+        <a class="more" href="https://www.meb.gov.tr/2026-2027-egitim-ogretim-yili-calisma-takvimi/haber/41057/tr" target="_blank" rel="noopener">MEB duyurusu →</a></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
 <section class="band alt" id="ders-programi">
   <div class="w">
     <div class="sh"><h2>Sınıf ders programları</h2><small>30 Kasım 2026'dan itibaren geçerli</small></div>
@@ -341,6 +385,25 @@ footer ul{list-style:none}footer li{margin-bottom:5px}footer a{text-decoration:n
   </div>
 </section>
 
+
+<section class="band alt" id="sss">
+  <div class="w">
+    <div class="sh"><h2>Veliler için sık sorulanlar</h2><small>Bakanlık sistemlerine ilişkin genel bilgiler</small></div>
+    <div class="faq">
+      <details><summary>e-Okul Veli Bilgilendirme Sistemi'ne nasıl girilir?</summary>
+        <p><a href="https://e-okul.meb.gov.tr/" target="_blank" rel="noopener">e-okul.meb.gov.tr</a> adresinde Veli Bilgilendirme Sistemi bölümüne öğrencinin T.C. kimlik numarası, okul numarası ve ekrandaki güvenlik kodu girilir. Ek doğrulamada öğrencinin doğum tarihi ve sistemde kayıtlı velinin T.C. kimlik numarası istenebilir. Veliler e-Devlet Kapısı üzerinden de giriş yapabilir. Sistemde notlar, devamsızlık ve haftalık ders programı görüntülenir.</p></details>
+      <details><summary>Lisede devamsızlık sınırı kaç gün?</summary>
+        <p>Ortaöğretim Kurumları Yönetmeliği'ne göre özürsüz devamsızlığı 10 günü, toplam devamsızlığı 30 günü aşan öğrenci, ders puanları ne olursa olsun başarısız sayılır ve durum veliye yazılı olarak bildirilir. Güncel devamsızlık bilgisi e-Okul'dan takip edilebilir.</p></details>
+      <details><summary>Öğretmenle görüşmek için ne yapmalıyım?</summary>
+        <p>Veli görüşmeleri Okul Randevu Sistemi üzerinden planlanır; randevusuz ziyaretlere izin verilmez. Randevu; e-Devlet bilgileriyle <a href="https://okulrandevu.meb.gov.tr" target="_blank" rel="noopener">okulrandevu.meb.gov.tr</a> adresinden, e-Okul VBS Mobil uygulamasından, BiP'teki Okul-Veli Asistanı'ndan veya MEBİM'in 444 0 632 numaralı hattından alınabilir. Sonuç SMS veya e-posta ile bildirilir.</p></details>
+      <details><summary>Ders programı ve sınav tarihlerini nereden görebilirim?</summary>
+        <p>Güncel sınıf ders programı ve sınav takvimleri bu sayfadaki <a href="#ders-programi">Ders programı</a> bölümünde ve okulun resmi sitesindeki duyurularda yer alır. Öğrenciye özel haftalık program e-Okul'da da görüntülenir.</p></details>
+      <details><summary>Bir şikâyet veya öneriyi nereye iletebilirim?</summary>
+        <p>Öncelikle okul idaresiyle <a href="#iletisim">iletişime</a> geçebilirsiniz. Bakanlığa ulaşmak için MEB İletişim Merkezi (444 0 632) ve Cumhurbaşkanlığı İletişim Merkezi <a href="https://www.cimer.gov.tr/" target="_blank" rel="noopener">CİMER</a> kullanılabilir.</p></details>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="baglantilar">
   <div class="w">
     <div class="half">
@@ -376,6 +439,19 @@ footer ul{list-style:none}footer li{margin-bottom:5px}footer a{text-decoration:n
         <iframe title="Okul konumu" loading="lazy" src="https://maps.google.com/maps?q=G%C3%BCng%C3%B6ren+Mah.+Pelit+Sk.+%C3%87ekmek%C3%B6y+%C4%B0stanbul&z=16&output=embed"></iframe>
       </div>
     </div>
+
+    <div class="half" style="margin-top:44px">
+      <div>
+        <h3 class="t">Ulaşım</h3>
+        <p>Mahalleyle aynı adı taşıyan <b>Güngören</b> durağından (Çekmeköy) geçen İETT hatları:</p>
+        <ul class="lines"><li><b>11R</b> Reşadiye – Necip Fazıl Metro</li><li><b>14AK</b></li><li><b>131TD</b> Taşdelen – Ümraniye</li><li><b>UM62</b> Çekmeköy Metro ve Necip Fazıl Metro bağlantılı</li></ul>
+        <p class="small">Hat bilgileri çevrim içi güzergâh kaynaklarından derlenmiştir. Durağın okula yürüme mesafesi doğrulanmamıştır; güncel sefer ve durak bilgisi için Mobiett uygulamasına veya <a href="https://www.google.com/maps/search/?api=1&query=G%C3%BCng%C3%B6ren+Mah.+Pelit+Sk.+No%3A32+%C3%87ekmek%C3%B6y+%C4%B0stanbul" target="_blank" rel="noopener">Google Haritalar yol tarifine</a> bakın.</p>
+      </div>
+      <div>
+        <h3 class="t">Okul servisi</h3>
+        <p>Okulun servis firması <b>YILMAZ TUR</b>'dur. Firmanın güzergâh ve iletişim bilgileri kamuya açık kaynaklarda yer almamaktadır; servis kaydı ve güzergâh için okul idaresinden (0216 771 15 10) bilgi alabilirsiniz.</p>
+      </div>
+    </div>
   </div>
 </section>
 </main>
@@ -383,7 +459,7 @@ footer ul{list-style:none}footer li{margin-bottom:5px}footer a{text-decoration:n
 <footer>
   <div class="w">
     <div><b>Çekmeköy Anadolu Lisesi</b>Güngören Mah. Pelit Sk. No: 32/3 Çekmeköy / İstanbul<br>0216 771 15 10</div>
-    <div><b>Sayfa</b><ul><li><a href="#pano">Haberler ve duyurular</a></li><li><a href="#ders-programi">Ders programı ve sınavlar</a></li><li><a href="#hakkinda">Okulumuz</a></li><li><a href="#iletisim">İletişim</a></li><li><a href="https://cekmekoyanadolulisesi.meb.k12.tr/tema/siteharitasi.php" target="_blank" rel="noopener">Resmi site haritası ↗</a></li></ul></div>
+    <div><b>Sayfa</b><ul><li><a href="#pano">Haberler ve duyurular</a></li><li><a href="#takvim">Çalışma takvimi</a></li><li><a href="#ders-programi">Ders programı ve sınavlar</a></li><li><a href="#sss">Sık sorulanlar</a></li><li><a href="#hakkinda">Okulumuz</a></li><li><a href="#iletisim">İletişim</a></li><li><a href="https://cekmekoyanadolulisesi.meb.k12.tr/tema/siteharitasi.php" target="_blank" rel="noopener">Resmi site haritası ↗</a></li></ul></div>
     <div><b>Hızlı erişim</b><ul><li><a href="https://e-okul.meb.gov.tr/" target="_blank" rel="noopener">e-Okul</a></li><li><a href="https://okulrandevu.meb.gov.tr" target="_blank" rel="noopener">Okul randevu</a></li><li><a href="http://mebbis.meb.gov.tr/" target="_blank" rel="noopener">MEBBİS</a></li><li><a href="https://www.turkiye.gov.tr/" target="_blank" rel="noopener">e-Devlet</a></li></ul></div>
     <div class="copy">Öğrenci projesidir, okulun resmi sitesi değildir. Resmi site: <a href="https://cekmekoyanadolulisesi.meb.k12.tr/" target="_blank" rel="noopener">cekmekoyanadolulisesi.meb.k12.tr</a></div>
   </div>
@@ -424,6 +500,53 @@ footer ul{list-style:none}footer li{margin-bottom:5px}footer a{text-decoration:n
   };
   tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('cal-sinif',cur)}catch(e){}draw()});
   draw();setInterval(draw,60000);
+
+  // Çalışma takvimi
+  const CAL=[["2026-09-01","2026-09-01","1 Eylül 2026 Salı","Öğretmenlerin mesleki çalışmaları başlar"],
+    ["2026-09-14","2026-09-14","14 Eylül 2026 Pazartesi","Birinci dönem başlar"],
+    ["2026-11-16","2026-11-20","16 – 20 Kasım 2026","Birinci dönem ara tatili"],
+    ["2027-01-22","2027-01-22","22 Ocak 2027 Cuma","Birinci dönem sona erer"],
+    ["2027-01-25","2027-02-05","25 Ocak – 5 Şubat 2027","Yarıyıl tatili"],
+    ["2027-02-08","2027-02-08","8 Şubat 2027 Pazartesi","İkinci dönem başlar"],
+    ["2027-03-08","2027-03-12","8 – 12 Mart 2027","İkinci dönem ara tatili"],
+    ["2027-06-25","2027-06-25","25 Haziran 2027 Cuma","Ders yılı sona erer"]];
+  const pd=t=>{const a=t.split('-');return new Date(+a[0],a[1]-1,+a[2])};
+  const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+  const holiday=()=>{const t=today();return CAL.find(c=>c[3].includes('tatil')&&t>=pd(c[0])&&t<=pd(c[1]))};
+  const drawCal=()=>{
+    const t=today();let nextDone=false;
+    document.getElementById('cal').innerHTML=CAL.map(c=>{
+      const a=pd(c[0]),b=pd(c[1]);let cls='',st='';
+      if(t>b){cls='past';st='Geçti'}else if(t>=a){cls='cur';st='Şu an'}else if(!nextDone){cls='next';st='Sıradaki';nextDone=true}
+      return '<li class="'+cls+'"><span class="d">'+c[2]+'</span><span>'+c[3]+'</span><span class="st">'+st+'</span></li>'}).join('');
+    const cur=CAL.find(c=>t>=pd(c[0])&&t<=pd(c[1])&&c[0]!==c[1]);
+    const nx=CAL.find(c=>pd(c[0])>t);const el=document.getElementById('count');
+    if(cur){const left=Math.round((pd(cur[1])-t)/864e5);el.innerHTML='<b>Şu an</b><span>'+cur[3]+' · '+(left?left+' gün kaldı':'son gün')+'</span>'}
+    else if(nx){const d=Math.round((pd(nx[0])-t)/864e5);el.innerHTML='<b>'+d+' gün</b><span>'+nx[3]+' · '+nx[2]+'</span>'}
+    else el.innerHTML='<span>2026–2027 ders yılı tamamlandı.</span>';
+  };
+  drawCal();
+
+  // Sıradaki ders
+  const sel=document.getElementById('nowSel'),nt=document.getElementById('nowTxt');
+  const NAMES={TDE:"Türk Dili ve Edebiyatı",MAT:"Matematik","FİZ":"Fizik","KİM":"Kimya","BİY":"Biyoloji",TAR:"Tarih","COĞ":"Coğrafya","İNG":"İngilizce","DİN":"Din Kültürü ve Ahlâk Bilgisi","MÜZ":"Müzik",BED:"Beden Eğitimi","SAĞ":"Sağlık Bilgisi ve Trafik Kültürü","SBÇ":"Sosyal Bilim Çalışmaları",MTAH:"Metin Tahlilleri",TDB:"Temel Dini Bilgiler",ADB:"Adab-ı Muaşeret",REH:"Rehberlik",SPR:"SPR"};
+  const nm=k=>NAMES[k]||k;
+  const drawNow=()=>{
+    sel.innerHTML=Object.keys(D).map(k=>'<option'+(k===cur?' selected':'')+'>'+k+'</option>').join('');
+    const n=new Date(),wd=n.getDay()-1,mm=n.getHours()*60+n.getMinutes(),hol=holiday(),t=today();
+    if(hol){nt.innerHTML=hol[3]+'. Okul '+(hol[2].split('–')[1]||'').trim()+' sonrasında açılıyor.';return}
+    if(t<pd("2026-09-14")||t>pd("2027-06-25")){nt.textContent='Ders yılı dışında.';return}
+    if(wd<0||wd>4){nt.innerHTML='Bugün okul yok. Pazartesi ilk ders: <b>'+nm(D[cur][0][0])+'</b> (09:00).';return}
+    const row=D[cur];let i=H.findIndex(x=>mm>=mins(x[0])&&mm<mins(x[1]));
+    if(i>=0){const nx=row[i+1]?' Sıradaki: '+nm(row[i+1][wd])+', '+H[i+1][0]+'.':' Bugünün son dersi.';nt.innerHTML='Şu an '+(i+1)+'. ders: <b>'+nm(row[i][wd])+'</b>, '+H[i][1]+'\'e kadar.'+nx;return}
+    const k=H.findIndex(x=>mm<mins(x[0]));
+    if(k===0){nt.innerHTML='Bugün ilk ders 09:00\'da: <b>'+nm(row[0][wd])+'</b>.';return}
+    if(k>0){nt.innerHTML=(k===5?'Öğle arası. ':'Teneffüs. ')+'Sıradaki: <b>'+nm(row[k][wd])+'</b>, '+H[k][0]+'.';return}
+    const nd=wd===4?0:wd+1;nt.innerHTML='Bugünkü dersler bitti. '+(wd===4?'Pazartesi':'Yarın')+' ilk ders: <b>'+nm(row[0][nd])+'</b> (09:00).';
+  };
+  sel.addEventListener('change',()=>{cur=sel.value;try{localStorage.setItem('cal-sinif',cur)}catch(e){}draw();drawNow()});
+  tabs.addEventListener('click',()=>drawNow());
+  drawNow();setInterval(()=>{drawNow();drawCal()},60000);
 }
 </script>
 </body>
