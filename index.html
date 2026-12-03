@@ -131,10 +131,6 @@ ul.ln a{display:flex;justify-content:space-between;gap:12px;padding:13px 0;text-
 ul.ln a span{color:var(--red)}ul.ln a:hover{color:var(--red)}
 /* iletişim */
 .addr{font-family:Archivo,sans-serif;font-stretch:80%;font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1.15;margin-bottom:20px}
-.map{position:relative;min-height:320px;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--band)}
-.map .fb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted)}
-.map .fb a{color:var(--red);font-weight:700}
-.map iframe{position:relative;width:100%;height:100%;min-height:320px;border:0;display:block}
 footer{border-top:2px solid var(--ink);padding:36px 0 28px;font-size:15px;color:var(--muted)}
 footer .w{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:32px}
 footer b{color:var(--ink);display:block;margin-bottom:8px}
@@ -163,6 +159,11 @@ ul.lines{list-style:none;margin:10px 0 12px}ul.lines li{padding:8px 0;border-bot
 ul.lines b{display:inline-block;min-width:64px;font-family:Archivo,sans-serif;color:var(--red)}
 .small{font-size:15px;color:var(--muted)}
 @media (max-width:600px){ol.cal li{grid-template-columns:minmax(0,1fr) auto}ol.cal .d{grid-column:1/-1}.nowbox{grid-template-columns:auto minmax(0,1fr)}#nowTxt{grid-column:1/-1}}
+.loc{border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.loc svg{width:100%;height:auto;display:block}
+.lbg{fill:light-dark(#eceae4,#1f2327)}.lroad{fill:none;stroke:light-dark(#fff,#3a4047);stroke-width:14}.lroad2{fill:none;stroke:light-dark(#fff,#3a4047);stroke-width:8}
+.lblk{fill:light-dark(#dcd8cf,#2a2f35)}.lhalo{fill:var(--redbg);opacity:.15}.lpin{fill:var(--redbg)}
+.lc{padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}.lc b{display:block;width:100%}.lc span{color:var(--muted);margin-right:auto}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media (max-width:1000px){nav{display:none;position:absolute;top:66px;left:0;right:0;background:var(--bg);border-bottom:2px solid var(--ink)}nav.open{display:block}nav ul{flex-direction:column;padding:8px max(4vw,16px)}.mb{display:block}.tel{display:none}}
 @media (max-width:900px){.grid2,.half{grid-template-columns:minmax(0,1fr)}ul.fac{grid-template-columns:repeat(2,minmax(0,1fr))}footer .w{grid-template-columns:minmax(0,1fr)}}
@@ -320,7 +321,7 @@ ul.lines b{display:inline-block;min-width:64px;font-family:Archivo,sans-serif;co
     <div class="tabs" id="tabs"></div>
     <div class="scroll"><table class="tt" id="tt"></table></div>
     <p class="tnote">Bugünün satırı ve o an işlenen ders işaretlenir. Program okulun yayımladığı PDF'ten aktarılmıştır; kesin bilgi için <a href="https://cekmekoyanadolulisesi.meb.k12.tr/meb_iys_dosyalar/34/38/777264/dosyalar/2026_11/6b0b02a22f1c4952236429_30_KASIM_2026_SINIF_DERS_PROGRAMLARI.pdf" target="_blank" rel="noopener">PDF'i açın</a>.</p>
-    <details><summary>Ders kısaltmaları</summary><div class="lg"><span><b>TDE</b>Türk Dili ve Edebiyatı</span><span><b>MAT</b>Matematik</span><span><b>FİZ</b>Fizik</span><span><b>KİM</b>Kimya</span><span><b>BİY</b>Biyoloji</span><span><b>TAR</b>Tarih</span><span><b>COĞ</b>Coğrafya</span><span><b>İNG</b>İngilizce</span><span><b>DİN</b>Din Kültürü ve Ahlâk Bilgisi</span><span><b>MÜZ</b>Müzik</span><span><b>BED</b>Beden Eğitimi</span><span><b>SAĞ</b>Sağlık Bilgisi ve Trafik Kültürü</span><span><b>SBÇ</b>Sosyal Bilim Çalışmaları</span><span><b>MTAH</b>Metin Tahlilleri</span><span><b>TDB</b>Temel Dini Bilgiler</span><span><b>ADB</b>Adab-ı Muaşeret</span><span><b>REH</b>Rehberlik</span><span><b>SPR</b>PDF'teki kısaltma</span></div></details>
+    <details><summary>Ders kısaltmaları</summary><div class="lg"><span><b>TDE</b>Türk Dili ve Edebiyatı</span><span><b>MAT</b>Matematik</span><span><b>FİZ</b>Fizik</span><span><b>KİM</b>Kimya</span><span><b>BİY</b>Biyoloji</span><span><b>TAR</b>Tarih</span><span><b>COĞ</b>Coğrafya</span><span><b>İNG</b>İngilizce</span><span><b>DİN</b>Din Kültürü ve Ahlâk Bilgisi</span><span><b>MÜZ</b>Müzik</span><span><b>BED</b>Beden Eğitimi</span><span><b>SAĞ</b>Sağlık Bilgisi ve Trafik Kültürü</span><span><b>SBÇ</b>Sosyal Bilim Çalışmaları</span><span><b>MTAH</b>Metin Tahlilleri</span><span><b>TDB</b>Temel Dini Bilgiler</span><span><b>ADB</b>Adab-ı Muaşeret</span><span><b>REH</b>Rehberlik</span><span><b>SPR</b>Okul programındaki kısaltma</span></div></details>
 
     <div class="half" style="margin-top:44px">
       <div class="exam">
@@ -434,9 +435,17 @@ ul.lines b{display:inline-block;min-width:64px;font-family:Archivo,sans-serif;co
         </dl>
         <div class="acts"><a class="btn b1" href="https://www.google.com/maps/search/?api=1&query=G%C3%BCng%C3%B6ren+Mah.+Pelit+Sk.+No%3A32+%C3%87ekmek%C3%B6y+%C4%B0stanbul" target="_blank" rel="noopener">Yol tarifi al</a><a class="btn b2" href="https://cekmekoyanadolulisesi.meb.k12.tr/tema/harita.php?R=1" target="_blank" rel="noopener">Resmi harita sayfası</a></div>
       </div>
-      <div class="map">
-        <div class="fb"><div>Harita burada görüntülenemiyor.<br><a href="https://www.google.com/maps/search/?api=1&query=G%C3%BCng%C3%B6ren+Mah.+Pelit+Sk.+No%3A32+%C3%87ekmek%C3%B6y+%C4%B0stanbul" target="_blank" rel="noopener">Google Haritalar'da aç →</a></div></div>
-        <iframe title="Okul konumu" loading="lazy" src="https://maps.google.com/maps?q=G%C3%BCng%C3%B6ren+Mah.+Pelit+Sk.+%C3%87ekmek%C3%B6y+%C4%B0stanbul&z=16&output=embed"></iframe>
+      <div class="loc">
+        <svg viewBox="0 0 400 300" aria-hidden="true">
+          <rect width="400" height="300" class="lbg"/>
+          <path d="M-10 190 C80 170 140 210 230 180 S360 150 410 165" class="lroad"/>
+          <path d="M150 -10 C160 80 190 140 200 160 S220 250 230 310" class="lroad2"/>
+          <path d="M-10 90 L410 120" class="lroad2"/>
+          <rect x="230" y="60" width="70" height="40" rx="3" class="lblk"/><rect x="40" y="210" width="80" height="50" rx="3" class="lblk"/><rect x="290" y="200" width="60" height="60" rx="3" class="lblk"/>
+          <circle cx="200" cy="160" r="30" class="lhalo"/>
+          <path d="M200 112c-14 0-25 11-25 25 0 19 25 43 25 43s25-24 25-43c0-14-11-25-25-25z" class="lpin"/><circle cx="200" cy="137" r="9" fill="#fff"/>
+        </svg>
+        <div class="lc"><b>Güngören Mah. Pelit Sk. No: 32/3</b><span>Çekmeköy / İstanbul</span><a class="btn b1" href="https://www.google.com/maps/search/?api=1&query=G%C3%BCng%C3%B6ren+Mah.+Pelit+Sk.+No%3A32+%C3%87ekmek%C3%B6y+%C4%B0stanbul" target="_blank" rel="noopener">Haritada aç</a></div>
       </div>
     </div>
 
